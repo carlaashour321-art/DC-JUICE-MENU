@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Juice Menu</title>
+    <style>
+        :root { --primary: #27ae5b; --secondary: #121202; --dark: #2c3e50; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            background-image: url('https://tse2.mm.bing.net/th/id/OIP.HexPXEIz5cDNxBFIchsvpgHaEJ?rs=1&pid=ImgDetMain&o=7&rm=3');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0; 
+            padding: 20px; 
+            text-align: center; 
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.3); 
+            z-index: -1;
+        }
+
+        .header { 
+            background: var(--primary); 
+            color: white; 
+            padding: 30px 20px; 
+            border-radius: 15px; 
+            margin-bottom: 25px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+        }
+        
+        .category-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 500px; margin: auto; }
+        
+        .cat-btn { 
+            background: rgba(255, 255, 255, 0.9); 
+            backdrop-filter: blur(5px);
+            border: 2px solid var(--primary); 
+            border-radius: 12px; 
+            padding: 15px 5px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            color: var(--dark); 
+            transition: 0.3s; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .cat-btn:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+
+        #details-view { 
+            display: none; 
+            max-width: 500px; 
+            margin: auto; 
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); 
+            padding: 20px; 
+            border-radius: 15px; 
+            text-align: right; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+        }
+
+        .menu-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .item-name { font-size: 17px; font-weight: bold; color: var(--dark); }
+
+        .price-container { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 150px; text-align: left; }
+        .price-row { font-size: 12px; color: #555; display: flex; align-items: center; justify-content: flex-end; }
+        .price-tag { background: #fff3e6; color: var(--secondary); padding: 1px 5px; border-radius: 4px; font-weight: bold; margin-left: 5px; min-width: 32px; text-align: center; border: 1px solid #ffd8b1; }
+        
+        .back-btn { background: var(--dark); color: white; border: none; padding: 10px 20px; margin-bottom: 15px; cursor: pointer; border-radius: 8px; width: 100%; font-weight: bold; }
+
+        .footer-info { 
+            margin-top: 30px; 
+            padding: 20px; 
+            background: rgba(255, 255, 255, 0.9); 
+            backdrop-filter: blur(5px);
+            border-radius: 15px; 
+            max-width: 460px; 
+            margin: 30px auto; 
+            border-top: 4px solid var(--secondary); 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .delivery-text { color: var(--secondary); font-size: 26px; font-weight: bold; margin: 5px 0; display: block; text-decoration: none; direction: ltr; }
+        
+        /* تنسيق رابط الانستغرام الجديد في الأسفل */
+        .insta-footer { 
+            display: inline-block;
+            margin-top: 10px;
+            color: #16bd53; /* لون انستغرام الشهير */
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            border: 1px solid #16bd53;
+            padding: 5px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .insta-footer:hover { background: #16bd53; color: white; }
+
+        .events-text { font-size: 16px; color: var(--dark); line-height: 1.6; margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <div id="main-view">
+        <div class="header">
+            <h1 style="margin:0;"> Dr. Juice Menu</h1>
+        </div>
+        
+        <div class="category-grid">
+            <button class="cat-btn" onclick="filterMenu('Juice')">🥤 Juice</button>
+            <button class="cat-btn" onclick="filterMenu('Crepe')">🥞 Crepe</button>
+            <button class="cat-btn" onclick="filterMenu('MilkShake')">🥛 MilkShake</button>
+            <button class="cat-btn" onclick="filterMenu('Brownie & Straw')">🍓 Brownie</button>
+            <button class="cat-btn" onclick="filterMenu('Plate')">🍽️ Plate</button>
+            <button class="cat-btn" onclick="filterMenu('Coktail')">🥑 Coktail</button>
+            <button class="cat-btn" onclick="filterMenu('Dr juice')">🍸 DR JUICE CUP</button>
+        </div>
+
+        <div class="footer-info">
+            <p style="margin:0; font-weight:bold; color:var(--dark); font-size: 18px;">Contact & Delivery:</p>
+            
+            <a href="https://wa.me/96181822382" class="delivery-text">81 82 23 82</a>
+            
+            <a href="https://www.instagram.com/dr_juice.lb" class="insta-footer">inst:dr_juice.lb</a>
+            
+            <div class="events-text">
+                🌟 <strong>نستقبل جميع المناسبات</strong> 🌟<br>
+                أعياد ميلاد - أعراس - حفلات
+            </div>
+        </div>
+    </div>
+
+    <div id="details-view">
+        <button class="back-btn" onclick="showCategories()">⬅ العودة للأقسام</button>
+        <h2 id="cat-title" style="color:var(--primary); text-align:center;"></h2>
+        <div id="items-container"></div>
+    </div>
+
+    <script>
+        const allItems = [
+            { Category: 'Juice', ItemName: 'جزر', S: '100.000', M: '150.000', L: '200.000', L05: '200.000', L1: '400.000', L15: '550.000' },
+            { Category: 'Juice', ItemName: 'تفاح', S: '100.000', M: '150.000', L: '200.000', L05: '200.000', L1: '400.000', L15: '550.000' },
+            { Category: 'Juice', ItemName: 'مانغا', S: '150.000', M: '200.000', L: '250.000', L05: '250.000', L1: '400.000', L15: '600.000' },
+            { Category: 'Juice', ItemName: 'ليمون', S: '100.000', M: '150.000', L: '200.000', L05: '200.000', L1: '400.000', L15: '550.000' },
+            { Category: 'Juice', ItemName: 'رمان', S: '150.000', M: '200.000', L: '250.000', L05: '250.000', L1: '500.000', L15: '750.000' },
+            { Category: 'Juice', ItemName: 'ليموناضة', S: '100.000', M: '150.000', L: '200.000', L05: '200.000', L1: '400.000', L15: '550.000' },
+            { Category: 'Juice', ItemName: 'فريز', S: '100.000', M: '150.000', L: '200.000', L05: '200.000', L1: '400.000', L15: '600.000' },
+            { Category: 'Juice', ItemName: 'موز و حليب ', S: '100.000', M: '150.000', L: '200.000', L05: '200.000', L1: '400.000', L15: '500.000' },
+            { Category: 'Juice', ItemName: 'فريز و موز وحليب ', S: '200.000', M: '250.000', L: '300.000', L05: '300.000', L1: '450.000', L15: '600.000' },
+            { Category: 'Juice', ItemName: 'مانغا و فريز', S: '150.000', M: '200.000', L: '250.000', L05: '250.000', L1: '400.000', L15: '600.000' },
+            { Category: 'Juice', ItemName: 'عصير كوكتيل', S: '150.000', M: '200.000', L: '250.000', L05: '250.000', L1: '450.000', L15: '600.000' },
+            { Category: 'Juice', ItemName: 'فريز و حامض', S: '150.000', M: '200.000', L: '250.000', L05: '250.000', L1: '450.000', L15: '600.000' },
+            { Category: 'Juice', ItemName: 'ليمون و جزر', S: '100.000', M: '150.000', L: '200.000', L05: '200.000', L1: '400.000', L15: '550.000' },
+            { Category: 'Juice', ItemName: 'ليموناضة بالنعنع', S: '100.000', M: '150.000', L: '200.000', L05: '200.000', L1: '400.000', L15: '550.000' },
+            { Category: 'Juice', ItemName: 'عصير كوكتيل مع قشطة و عسل و مكسرات', S: '200.000', M: '250.000',
+             L: '300.000'},
+            { Category: 'Juice', ItemName: 'ليموناضة بالكيوي', S: '150.000', M: '200.000', L: '250.000', L05: '250.000', L1: '400.000', L15: '600.000' },
+            { Category: 'Juice', ItemName: 'بطيخ', S: '100.000', M: '150.000', L: '200.000', L05: '200.000', L1: '400.000', L15: '550.000' },
+            { Category: 'Juice', ItemName: 'شمام', S: '100.000', M: '150.000', L: '200.000', L05: '200.000', L1: '400.000', L15: '550.000' },
+            { Category: 'Juice', ItemName: 'بطيخ و شمام', S: '100.000', M: '150.000', L: '200.000', L05: '200.000', L1: '400.000', L15: '550.000' },
+
+            { Category: 'Crepe', ItemName: 'DRJUICE', Price: '700.000' },
+            { Category: 'Crepe', ItemName: 'LOTUS', Price: '400.000' },
+            { Category: 'Crepe', ItemName: 'OREO', Price: '400.000' },
+            { Category: 'Crepe', ItemName: 'KINDER', Price: '400.000' },
+            { Category: 'Crepe', ItemName: 'WHITE', Price: '400.000' },
+            { Category: 'Crepe', ItemName: 'SUSHI', Price: '500.000' },
+            { Category: 'Crepe', ItemName: 'BROWNIES', Price: '500.000' },
+            { Category: 'Crepe', ItemName: 'FETTUCCINE', Price: '500.000' },
+            { Category: 'Crepe', ItemName: 'WHITE+NUTELLA', Price: '450.000' },
+            { Category: 'Crepe', ItemName: 'KINDER+OREO', Price: '400.000'},
+            { Category: 'Crepe', ItemName: 'NUTELLA', Price: '450.000' },
+            { Category: 'Crepe', ItemName: 'LOTUS+WHITE', Price: '400.000' },
+            { Category: 'Crepe', ItemName: 'KINDER+NUTELLA', Price: '450.000' },
+            { Category: 'Crepe', ItemName: 'BIG ROLL', Price: '600.000' },
+            { Category: 'Crepe', ItemName: '3 TYPES OF CHOCOLATE', Price: '500.000' },
+            { Category: 'Crepe', ItemName: 'PISTACHIO ', Price: '500.000' },
+            { Category: 'Crepe', ItemName: 'DUBAI', Price: '650.000' },
+
+            { Category: 'MilkShake', ItemName:'CHOCOLATE', Price: '400.000' },
+            { Category: 'MilkShake', ItemName:'LOTUS', Price: '450.000' },
+            { Category: 'MilkShake', ItemName:'OREO', Price: '450.000' },
+            { Category: 'MilkShake', ItemName:'STRAWBERRY', Price: '450.000' },
+            
+            { Category: 'Brownie & Straw', ItemName: 'BROWNIE CUP', Price: '400.000' },
+            { Category: 'Brownie & Straw', ItemName: 'BROWNIE CUP + ICE CREAM ', Price: '450.000' },
+            { Category: 'Brownie & Straw', ItemName: 'STRAWBERRY + NUTELLA', Price: '400.000' },
+
+            { Category: 'Coktail',  ItemName:'كوكتيل شقف', Price:'حسب الطلب'},
+            { Category: 'Coktail',  ItemName:'أفوكا مع قشطة', Price:''},
+            { Category: 'Coktail',  ItemName:'أفوكا مع نستلة', Price:''},
+            { Category: 'Coktail',  ItemName:'أفوكا مع نوتيلا', Price:''},
+            
+            { Category:'Plate', ItemName:'قشطة و أفوكا و فواكه و عسل و مكسرات ( 4 أشخاص )', Price:''},
+            { Category:'Plate', ItemName:'قشطة و عسل و مكسرات ( نص كيلو )', Price:''},
+            { Category:'Plate', ItemName:'قشطة و عسل و مكسرات ( كيلو )', Price:''},
+            
+            { Category:'Dr juice', ItemName:'DUBAI CUP', Price:'500.000'},
+            { Category:'Dr juice', ItemName:'COCKTAIL JUICE+FETTUCINE CREPE', Price:'800.000'},
+            { Category:'Dr juice', ItemName:'COCKTAIL JUICE+MANGA JUICE+FRUITS', Price:'650.000'},
+            { Category:'Dr juice', ItemName:'MILKSHAKE+FUTTUCINE CREPE', Price:'1.000.000'},
+            { Category:'Dr juice', ItemName:'AVOCAT+ASHTA+FRUITS', Price:'800.000'},
+        ];
+
+        function filterMenu(catName) {
+            document.getElementById('main-view').style.display = 'none';
+            document.getElementById('details-view').style.display = 'block';
+            document.getElementById('cat-title').innerText = catName;
+            
+            const container = document.getElementById('items-container');
+            container.innerHTML = '';
+
+            const filtered = allItems.filter(item => item.Category === catName);
+
+            filtered.forEach(row => {
+                let priceHTML = '';
+                if (row.S || row.L1) {
+                    priceHTML = `<div class="price-container">`;
+                    if (row.S) priceHTML += `<div class="price-row"><span class="price-tag">S</span>${row.S}</div>`;
+                    if (row.L05) priceHTML += `<div class="price-row"><span class="price-tag">0.5L</span>${row.L05}</div>`;
+                    if (row.M) priceHTML += `<div class="price-row"><span class="price-tag">M</span>${row.M}</div>`;
+                    if (row.L1) priceHTML += `<div class="price-row"><span class="price-tag">1L</span>${row.L1}</div>`;
+                    if (row.L) priceHTML += `<div class="price-row"><span class="price-tag">L</span>${row.L}</div>`;
+                    if (row.L15) priceHTML += `<div class="price-row"><span class="price-tag">1.5L</span>${row.L15}</div>`;
+                    priceHTML += `</div>`;
+                } else {
+                    priceHTML = `<span style="color:var(--secondary); font-weight:bold;">${row.Price} ${row.Price && row.Price !== 'حسب الطلب' ? 'L.L' : ''}</span>`;
+                }
+
+                container.innerHTML += `
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <span class="item-name">${row.ItemName}</span>
+                        </div>
+                        ${priceHTML}
+                    </div>`;
+            });
+            window.scrollTo(0, 0);
+        }
+
+        function showCategories() {
+            document.getElementById('main-view').style.display = 'block';
+            document.getElementById('details-view').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
